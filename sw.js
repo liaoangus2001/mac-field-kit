@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mac-field-kit-v1.2.1';
+const CACHE_NAME = 'mac-field-kit-v1.3.0';
 const PRECACHE_URLS = [
   './',
   './index.html',
