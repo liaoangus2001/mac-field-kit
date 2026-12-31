@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mac 教育外勤</title>
+  <meta name="description" content="Mac 教育市場四合一業務外勤 App：拜訪、配置、借測、商機追蹤。" />
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mac 外勤" />
+  <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mfk_theme_v2');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <input id="backupFileInput" type="file" accept="application/json,.json" hidden />
+
+  <div class="app-shell">
+    <header class="topbar" role="banner">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3 21 8 12 13 3 8 12 3Z" fill="currentColor" fill-opacity="0.22"></path>
+              <path d="M3 13 12 18 21 13"></path>
+              <path d="M3 17.5 12 22.5 21 17.5" stroke-opacity="0.72"></path>
+            </svg>
+          </div>
+          <h1 id="brandTitle" class="brand-title">Mac 教育外勤</h1>
+        </div>
+
+        <nav class="desktop-nav" aria-label="主導覽" id="desktopNav"></nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn accent-tint" id="installBtn" title="安裝到手機" aria-label="安裝到手機">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2.5"></rect>
+              <path d="M12 18h.01"></path>
+              <path d="M12 7v6m0 0-2.5-2.5M12 13l2.5-2.5"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="切換主題" aria-label="切換深淺色">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="moreSheetBtn" title="匯出與設定" aria-label="匯出與設定">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+              <circle cx="19" cy="12" r="1.2" fill="currentColor"></circle>
+              <circle cx="5" cy="12" r="1.2" fill="currentColor"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainContent" tabindex="-1"></main>
+
+    <nav class="mobile-tabbar" aria-label="行動導覽" id="mobileTabbar"></nav>
+  </div>
+
+  <!-- Tools & Settings Sheet -->
+  <dialog id="moreDialog" class="sheet-dialog" aria-labelledby="moreDialogTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="moreDialogTitle" class="sheet-title">匯出與設定</h2>
+        <button type="button" class="icon-btn sm" data-close-dialog aria-label="關閉">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="moreDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Install Guide Sheet -->
+  <dialog id="installDialog" class="sheet-dialog" aria-labelledby="installDialogTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="installDialogTitle" class="sheet-title">安裝到手機</h2>
+        <button type="button" class="icon-btn sm" data-close-dialog aria-label="關閉">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="sheet-body" id="installDialogBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit Deal Sheet -->
+  <dialog id="dealDialog" class="sheet-dialog" aria-labelledby="dealDialogTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-header">
+        <h2 id="dealDialogTitle" class="sheet-title">新增商機</h2>
+        <button type="button" class="icon-btn sm" data-close-dialog aria-label="關閉">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="dealForm" class="sheet-body" novalidate></form>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
