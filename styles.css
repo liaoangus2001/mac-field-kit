@@ -552,6 +552,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   gap: 5px;
 }
 
+.row-label svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+}
+
 .req-dot {
   width: 6px;
   height: 6px;
