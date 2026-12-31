@@ -22,27 +22,47 @@
     return `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
   }
 
+  const MONTH_MAP = {
+    Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06',
+    Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12',
+  };
+
+  function parseAnyDateParts(val) {
+    const s = String(val ?? '').trim();
+    if (!s) return null;
+    // 1. YYYY-MM-DD or YYYY/MM/DD
+    let m = s.match(/^(\d{4})[\-\/](\d{1,2})[\-\/](\d{1,2})/);
+    if (m) return { y: m[1], m: m[2].padStart(2, '0'), d: m[3].padStart(2, '0') };
+    // 2. JS Date.toString() e.g. "Thu Jan 07 2027 08:00:00 GMT+0800 (台北標準時間)"
+    m = s.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})\s+(\d{4})\b/);
+    if (m) return { y: m[3], m: MONTH_MAP[m[1]], d: m[2].padStart(2, '0') };
+    // 3. Fallback Date() with parenthetical timezone stripped
+    const cleaned = s.replace(/\s*\([^)]*\)\s*$/, '');
+    const d = new Date(cleaned);
+    if (!Number.isNaN(d.getTime())) {
+      return {
+        y: String(d.getFullYear()),
+        m: String(d.getMonth() + 1).padStart(2, '0'),
+        d: String(d.getDate()).padStart(2, '0'),
+      };
+    }
+    return null;
+  }
+
   function normalizeDateStr(val) {
     const s = String(val ?? '').trim();
     if (!s) return '';
-    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-    const d = new Date(s);
-    if (!Number.isNaN(d.getTime())) {
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-    return s;
+    const p = parseAnyDateParts(s);
+    return p ? `${p.y}-${p.m}-${p.d}` : s;
   }
 
   function normalizeTargetMonth(val) {
     const s = String(val ?? '').trim();
     if (!s) return '';
-    if (/^\d{4}[\/\-]\d{1,2}$/.test(s)) return s.replace('-', '/');
-    if (s.includes('GMT') || /^\d{4}-\d{2}-\d{2}T/.test(s)) {
-      const d = new Date(s);
-      if (!Number.isNaN(d.getTime())) {
-        return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-      }
-    }
+    const ym = s.match(/^(\d{4})[\/\-](\d{1,2})$/);
+    if (ym) return `${ym[1]}/${ym[2].padStart(2, '0')}`;
+    const p = parseAnyDateParts(s);
+    if (p) return `${p.y}/${p.m}`;
     return s;
   }
 
