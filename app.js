@@ -183,12 +183,12 @@
   ];
 
   const CRM_STAGES = [
-    { code: 'S1', name: '開發', color: '#94A3B8' },
-    { code: 'S2', name: '訪談', color: '#0284C7' },
-    { code: 'S3', name: '提案', color: '#4F46E5' },
-    { code: 'S4', name: '借測', color: '#D97706' },
-    { code: 'S5', name: '招標', color: '#7C3AED' },
-    { code: 'S6', name: '成交', color: '#059669' },
+    { code: 'S1', name: '開發', color: '#86868B' },
+    { code: 'S2', name: '訪談', color: '#0071E3' },
+    { code: 'S3', name: '提案', color: '#5856D6' },
+    { code: 'S4', name: '借測', color: '#FF9500' },
+    { code: 'S5', name: '招標', color: '#AF52DE' },
+    { code: 'S6', name: '成交', color: '#34C759' },
   ];
 
   function createDefaultDeals() {
