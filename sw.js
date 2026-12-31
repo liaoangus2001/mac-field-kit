@@ -1,9 +1,9 @@
-const CACHE_NAME = 'mac-field-kit-v1.3.1';
+const CACHE_NAME = 'mac-field-kit-v1.3.2';
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=1.3.2',
+  './app.js?v=1.3.2',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -27,24 +27,21 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Network-First with Offline Cache Fallback (ensures updates appear on 1st refresh)
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || fetchPromise;
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
