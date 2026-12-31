@@ -7,7 +7,7 @@
   'use strict';
 
   // 若部署完 Apps Script 後想寫死預設團隊同步網址，可填於此處
-  const DEFAULT_SYNC_URL = '';
+  const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbz49DOlIcBqYkdUd1EFQNF0w-pvCphld_33p4r51ZmKwn4LneDEZjmCl59JUuhJ6nss/exec';
   const LOCAL_FALLBACK_ADMIN_KEY = 'mac-admin-2026';
 
   function getTodayStr() {
