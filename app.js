@@ -22,10 +22,44 @@
     return `${base.getFullYear()}-${String(base.getMonth() + 1).padStart(2, '0')}-${String(base.getDate()).padStart(2, '0')}`;
   }
 
+  function normalizeDateStr(val) {
+    const s = String(val ?? '').trim();
+    if (!s) return '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    const d = new Date(s);
+    if (!Number.isNaN(d.getTime())) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    return s;
+  }
+
+  function normalizeTargetMonth(val) {
+    const s = String(val ?? '').trim();
+    if (!s) return '';
+    if (/^\d{4}[\/\-]\d{1,2}$/.test(s)) return s.replace('-', '/');
+    if (s.includes('GMT') || /^\d{4}-\d{2}-\d{2}T/.test(s)) {
+      const d = new Date(s);
+      if (!Number.isNaN(d.getTime())) {
+        return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+    }
+    return s;
+  }
+
+  function normalizeDeal(d) {
+    return {
+      ...d,
+      qty: Number(d.qty) || 0,
+      targetDate: normalizeTargetMonth(d.targetDate),
+      dueDate: normalizeDateStr(d.dueDate),
+    };
+  }
+
   function shortDate(iso) {
-    if (!iso) return '未定';
-    const parts = String(iso).split('-');
-    return parts.length === 3 ? `${parts[1]}/${parts[2]}` : iso;
+    const clean = normalizeDateStr(iso);
+    if (!clean) return '未定';
+    const parts = clean.split('-');
+    return parts.length === 3 ? `${parts[1]}/${parts[2]}` : clean;
   }
 
   function escapeHtml(str) {
@@ -256,7 +290,7 @@
             ...(p.pocData || {}),
             checks: { ...def.pocData.checks, ...((p.pocData && p.pocData.checks) || {}) },
           },
-          deals: Array.isArray(p.deals) ? p.deals : def.deals,
+          deals: Array.isArray(p.deals) ? p.deals.map(normalizeDeal) : def.deals,
         };
       }
     } catch {}
@@ -328,7 +362,7 @@
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || '同步失敗');
       if (Array.isArray(data.deals)) {
-        state.deals = data.deals;
+        state.deals = data.deals.map(normalizeDeal);
       }
       state.lastSyncAt = data.syncedAt || new Date().toLocaleTimeString('zh-TW', { hour12: false });
       persist();
@@ -361,7 +395,7 @@
       isSyncing = false;
       syncError = !data.ok;
       if (data.ok && data.syncedAt) state.lastSyncAt = data.syncedAt;
-      if (data.ok && Array.isArray(data.deals)) state.deals = data.deals;
+      if (data.ok && Array.isArray(data.deals)) state.deals = data.deals.map(normalizeDeal);
       persist();
       updateSyncButtonUI();
       return data;
