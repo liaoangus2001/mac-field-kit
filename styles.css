@@ -1063,9 +1063,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 .deal-next-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 12px;
   padding: 10px 12px;
   border-radius: 11px;
   background: var(--surface-subtle);
@@ -1076,7 +1077,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .deal-next-text {
   font-weight: 600;
   color: var(--text);
+  flex: 1 1 180px;
   min-width: 0;
+  word-break: break-word;
 }
 
 .deal-due {
