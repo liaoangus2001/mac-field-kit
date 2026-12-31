@@ -1,0 +1,45 @@
+{
+  "id": "./",
+  "name": "Mac 教育外勤",
+  "short_name": "Mac 外勤",
+  "description": "Mac 教育市場四合一業務外勤 App：拜訪、配置、借測、商機追蹤，支援離線使用。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B1020",
+  "theme_color": "#4F46E5",
+  "lang": "zh-Hant-TW",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "拜訪",
+      "short_name": "拜訪",
+      "url": "./index.html#visit"
+    },
+    {
+      "name": "商機",
+      "short_name": "商機",
+      "url": "./index.html#crm"
+    }
+  ]
+}
